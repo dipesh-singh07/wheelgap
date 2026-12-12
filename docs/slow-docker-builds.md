@@ -12,8 +12,8 @@ wheelgap --from-log build.log -t linux-aarch64 --fix
 ```
 
 `-t` names the platform the **image** is built for, not the machine running Docker: an arm64 glibc image is
-`linux-aarch64` even when Docker runs on an Intel Mac. wheelgap takes the Python from the log when uv names it
-(its `Using Python 3.15` line) and says so in a note; pass `-p` when the log doesn't name it or names another one.
+`linux-aarch64` even when Docker runs on an Intel Mac. wheelgap takes the Python from the log when the log names
+it (here uv's `Using Python 3.15.3 environment` line) and says so in a note; pass `-p` when it doesn't.
 
 A uv log names each build like this. The numbers after `#35` count seconds since the Docker step began, so
 oracledb's build ended 433 seconds in, and the install that followed took 7.5 seconds:
@@ -39,16 +39,17 @@ python-pkcs11          0.9.4    ● source
 ...
 ```
 
-With `--fix`, each package gets one of these answers:
+With `--fix`, each gap gets one of three answers:
 
 - **An upgrade with a wheel.** A newer release has a wheel for the target. Move the pin in your lockfile or
   constraints and rebuild.
-- **A gap wheel.** A wheel built from the same release by wheelgap's [gap wheel index](recipes.md#installing-from-the-gap-wheel-index),
-  for when no official one exists yet. Check where it comes from before you use it.
+- **A gap wheel.** A wheel built from the same release on wheelgap's [gap wheel index](recipes.md#installing-from-the-gap-wheel-index),
+  unofficial, and shown as a fallback when an upgrade fixes the gap too. Check where it comes from before you use it.
 - **No fix yet.** Nothing has a wheel for the target. The build stays in the image; caching that layer saves it on
   the next build.
-- **A release that publishes no wheel at all** (crcmod above). Every install on every Python and platform builds
-  it, so changing the image's Python or architecture won't help. Ask the project for a wheel.
+
+A release that publishes no wheel at all gets a note of its own too (crcmod above): every install on every Python and
+platform builds it, so changing the image's Python or architecture won't help. Ask the project for a wheel.
 
 For an install that failed instead, see [Failed building wheel](failed-building-wheel.md). The
 [CLI reference](cli.md#from-log) lists the pip and uv log lines `--from-log` reads.
