@@ -92,8 +92,8 @@ nav:
   - Home: index.md
   - Getting started: getting-started.md
   - Guides:
-      - Find source builds in a slow Docker install: slow-docker-builds.md
       - Failed building wheel on Alpine or ARM: failed-building-wheel.md
+      - Slow Docker builds: slow-docker-builds.md
       - pg_config executable not found: errors/pg-config-executable-not-found.md
       - Inputs: inputs.md
       - Targets: targets.md
